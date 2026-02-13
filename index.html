@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KawaiiLast Records ⋆˚✿˖°</title>
+    <!-- Милые шрифты: Fredoka + Comfortaa -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Иконки (включая брендовые, такие как Spotify) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* СБРОС + КАВАЙНЫЙ ВАЙБ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff9fb 0%, #ffeef5 100%);
+            font-family: 'Fredoka', 'Comfortaa', sans-serif;
+            color: #3a2d32;
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+            filter: drop-shadow(0 0 5px #ffb6c1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ТИПОГРАФИКА С ЗЕФИРНЫМИ НОТКАМИ */
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: clamp(3.5rem, 12vw, 6rem);
+            font-weight: 600;
+            color: #ff88aa;
+            text-shadow: 3px 3px 0 #ffe0e5, 6px 6px 0 rgba(255, 192, 203, 0.3);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: url('data:image/svg+xml;utf8,<svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="%23ffa5b0"/></svg>') no-repeat left center;
+            background-size: 1.8rem;
+            padding-left: 2.5rem;
+        }
+
+        /* ХЕДЕР — ПРОЗРАЧНЫЙ, С ИСКОРКАМИ */
+        header {
+            padding: 30px 0 20px;
+            border-bottom: 2px dashed #ffb8c9;
+            margin-bottom: 50px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #ff7799;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: #ffa5b0;
+            filter: drop-shadow(0 2px 5px #ffc0cb);
+        }
+
+        .nav {
+            display: flex;
+            gap: 35px;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #a06b7a;
+        }
+
+        .nav a {
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav a:hover {
+            border-bottom-color: #ffa5b0;
+        }
+
+        /* HERO — КАВАЙНЫЙ БЛОК */
+        .hero {
+            margin-bottom: 80px;
+            text-align: center;
+            background: rgba(255, 225, 230, 0.4);
+            border-radius: 40px;
+            padding: 50px 20px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 10px 30px rgba(255, 170, 187, 0.2);
+        }
+
+        .hero h1 {
+            margin-bottom: 10px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: #ffb6c1;
+            color: #552233;
+            padding: 14px 42px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #d48c9c, 0 8px 18px #ffd9e2;
+            transition: 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn i {
+            font-size: 1.3rem;
+        }
+
+        .btn:hover {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #d48c9c, 0 8px 18px #ffd0d8;
+            opacity: 1;
+            background: #ffa5b0;
+        }
+
+        /* WHY WE'RE DIFFERENT — ТОЛЬКО ЗАГОЛОВКИ */
+        .why-different {
+            margin-bottom: 100px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: rgba(255, 245, 247, 0.7);
+            padding: 30px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #ffe2e8;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #ffccd5;
+            text-align: center;
+        }
+
+        .feature-item:hover {
+            transform: scale(0.98);
+            background: #ffeef2;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ff8899;
+        }
+
+        .feature-title {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #663344;
+            margin-bottom: 0;
+        }
+
+        /* БЛОК АРТИСТОВ (СЕТКА) */
+        .artists-grid {
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .artists-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .artist-card {
+            background: rgba(255, 245, 247, 0.7);
+            padding: 30px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #ffe2e8;
+            box-shadow: 0 10px 0 #ffccd5;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .artist-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 0 #ffa5b0;
+            margin-bottom: 20px;
+        }
+
+        .artist-name {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #884455;
+            margin-bottom: 8px;
+        }
+
+        .artist-extra {
+            color: #a06b7a;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .spotify-btn {
+            background: #1DB954; /* оригинальный цвет Spotify, но можно и кавайный */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #0f8c3f;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.1s ease;
+            margin-top: 5px;
+        }
+
+        .spotify-btn i {
+            font-size: 1.3rem;
+        }
+
+        .spotify-btn:hover {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0f8c3f;
+            background: #1ed760;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО — КАВАЙНАЯ ТАБЛИЧКА */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 200, 210, 0.7);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #ffe4e9;
+            padding: 40px 30px;
+            border-radius: 70px 20px 70px 20px;
+            text-align: center;
+            max-width: 450px;
+            margin: 20px;
+            border: 4px solid white;
+            box-shadow: 0 15px 0 #cc9aa8, 0 20px 40px rgba(204, 154, 168, 0.3);
+            position: relative;
+        }
+
+        .modal-content i {
+            font-size: 3.5rem;
+            color: #ff8899;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            font-size: 2rem;
+            color: #773344;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-shadow: 2px 2px 0 #ffced8;
+        }
+
+        .modal-content p {
+            font-size: 1.3rem;
+            color: #663344;
+            margin-bottom: 25px;
+        }
+
+        .modal-email {
+            background: #ffb6c1;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            display: inline-block;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #b3747e;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #ffa5b0;
+            border: none;
+            padding: 10px 35px;
+            border-radius: 40px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #b3747e;
+            cursor: pointer;
+            transition: 0.1s ease;
+            margin-top: 10px;
+        }
+
+        .close-btn:hover {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b3747e;
+            background: #ff8c9a;
+        }
+
+        /* ФУТЕР — ДВЕ КОЛОНКИ */
+        footer {
+            border-top: 2px dashed #ffb6c1;
+            padding: 50px 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            color: #775566;
+            font-size: 1rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #aa7080;
+            border-bottom: 2px solid #ffcdd2;
+            display: inline-block;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: #ff6f91;
+            margin-left: 5px;
+        }
+
+        .copyright {
+            grid-column: span 2;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px dashed #ffbcc9;
+            text-align: center;
+            color: #aa7e8a;
+            font-size: 0.9rem;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 850px) {
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+            .copyright {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .artists-cards {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            h1 {
+                font-size: 3rem;
+            }
+            .btn {
+                padding: 12px 25px;
+            }
+            footer {
+                grid-template-columns: 1fr;
+            }
+            .copyright {
+                grid-column: span 1;
+            }
+            .artist-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ */
+        .dot-decoration {
+            display: inline-block;
+            position: relative;
+        }
+        .dot-decoration::after {
+            content: "✧ ˚₊‧⁺˖♡";
+            position: absolute;
+            right: -30px;
+            top: -15px;
+            font-size: 1.5rem;
+            color: #ff99b0;
+        }
+
+        /* МИЛЫЙ КУРСОР */
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23ffa5b0" opacity="0.7"/></svg>') 12 12, auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- ХЕДЕР С ЛОГОТИПОМ HEART + ССЫЛКИ -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fas fa-heart"></i> KawaiiLast Records
+            </div>
+            <div class="nav">
+                <a href="#"><i class="fas fa-music"></i> Music</a>
+                <a href="#"><i class="fas fa-calendar"></i> Events</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO БЛОК -->
+        <section class="hero">
+            <h1>
+                KawaiiLast<br>Records
+                <span style="font-size: 4rem; display: block;">⋆｡°✩</span>
+            </h1>
+            <div class="hero-buttons">
+                <a href="#" class="btn"><i class="fas fa-play"></i> listen now</a>
+                <a href="#" id="joinVibeBtn" class="btn"><i class="fas fa-star"></i> join the vibe</a>
+            </div>
+        </section>
+
+        <!-- WHY WE'RE DIFFERENT -->
+        <section class="why-different">
+            <h2>⋆ why we're different</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+                    <div class="feature-title">cute core aesthetic</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <div class="feature-title">artist love</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-globe-asia"></i></div>
+                    <div class="feature-title">global reach</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК АРТИСТОВ (ДВОЕ) -->
+        <section class="artists-grid">
+            <h2>⋆ our artists</h2>
+            <div class="artists-cards">
+                <!-- Первый артист (без Spotify) -->
+                <div class="artist-card">
+                    <img class="artist-photo" src="https://i.pinimg.com/736x/69/47/94/694794dfc87a6ae5b2cb457adbe53df2.jpg" alt="Everyone wants to be a pug">
+                    <div class="artist-name">Everyone wants to be a pug</div>
+                    <div class="artist-extra">🐾 dream pop · lo-fi</div>
+                    <!-- Для этого артиста кнопки нет, можно оставить пустое место или заглушку. Пока без кнопки. -->
+                </div>
+                <!-- Второй артист с кнопкой Spotify -->
+                <div class="artist-card">
+                    <img class="artist-photo" src="https://i.pinimg.com/1200x/e5/f7/aa/e5f7aa342154e30fd1928a066df54e8d.jpg" alt="MissPrettyDashaLastWords">
+                    <div class="artist-name">MissPrettyDashaLastWords</div>
+                    <div class="artist-extra">🌸 hyperpop · glitch</div>
+                    <a href="https://open.spotify.com/artist/5CfrxmsR2KaN0RH6bwaUeS" target="_blank" class="spotify-btn">
+                        <i class="fab fa-spotify"></i> Spotify
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="container">
+        <div class="footer-section">
+            <h3>⋆ QUICK LINKS</h3>
+            <ul class="footer-links">
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Shop</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>⋆ CONNECT</h3>
+            <p style="display: flex; gap: 8px; align-items: center;">
+                <i class="fas fa-envelope"></i> kawaiilastrecords@gmail.com
+            </p>
+        </div>
+        <div class="copyright">
+            © 2026 KawaiiLast Records. all rights reserved.
+            <div style="margin-top: 20px; font-size: 1.5rem; letter-spacing: 10px;">
+                ✦ ˚₊‧⁺˖♡
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="vibeModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-envelope-open-text"></i>
+            <h3>send us your song! 🩷</h3>
+            <p>please submit your track for moderation to our email:</p>
+            <span class="modal-email"><i class="fas fa-heart"></i> kawaiilastrecords@gmail.com</span>
+            <br>
+            <button id="closeModalBtn" class="close-btn">close ⋆｡°✩</button>
+        </div>
+    </div>
+
+    <!-- ДЕКОРАТИВНЫЕ ПЛАВАЮЩИЕ ЭЛЕМЕНТЫ -->
+    <div style="position: fixed; bottom: 20px; right: 20px; opacity: 0.5; pointer-events: none; font-size: 2rem;">
+        ✧ ˚₊
+    </div>
+    <div style="position: fixed; top: 100px; left: 20px; opacity: 0.3; pointer-events: none; font-size: 3rem; transform: rotate(-10deg);">
+        🩷
+    </div>
+
+    <script>
+        const modal = document.getElementById('vibeModal');
+        const joinBtn = document.getElementById('joinVibeBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        joinBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        });
+
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
